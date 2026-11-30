@@ -1,0 +1,113 @@
+{
+ "schema_version": "1",
+ "date": "2026-11-30",
+ "partial": true,
+ "tool": {
+  "name": "oss-ai-policy-check",
+  "version": "0.3.1",
+  "classifier": "rules"
+ },
+ "counts": {
+  "banned": 0,
+  "restricted": 0,
+  "possible": 3,
+  "disclosure-required": 2,
+  "needs-review": 3,
+  "permitted": 0,
+  "no-policy-found": 5,
+  "unreadable": 0
+ },
+ "repos": [
+  {
+   "repo": "public-apis/public-apis",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "471427e76857d584a8e4ee5aaaa74105d4b6ca25",
+   "complete": true
+  },
+  {
+   "repo": "morluto/rea",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+   "complete": true
+  },
+  {
+   "repo": "freeCodeCamp/freeCodeCamp",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "0ecad898e64b4553ff625f9c9d7d14d642cf296b",
+   "complete": true
+  },
+  {
+   "repo": "EbookFoundation/free-programming-books",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "20b8e06ef6acaf2c3c2886faa498984d90cb008e",
+   "complete": true
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "0dd4e0a2a83e5fec767e4030639d33e8b96111e6",
+   "complete": false
+  },
+  {
+   "repo": "nilbuild/developer-roadmap",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "da4bd157ba35bd0c4b9d59bfe1e0062e6f4e46bb",
+   "complete": true
+  },
+  {
+   "repo": "vinta/awesome-python",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "79ad0e063e8ac4dba3712b22ae736fc2d61e4a5b",
+   "complete": true
+  },
+  {
+   "repo": "mattpocock/skills",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+   "complete": true
+  },
+  {
+   "repo": "obra/superpowers",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "complete": true
+  },
+  {
+   "repo": "affaan-m/ECC",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+   "complete": true
+  },
+  {
+   "repo": "practical-tutorials/project-based-learning",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "8ebaf25f31a276beb157bfd1c1f2f33148c40d07",
+   "complete": true
+  },
+  {
+   "repo": "deepseek-ai/deepseek-harness",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "841f76d3c51966375ebed9b25512ebce4ac02079",
+   "complete": true
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "64a0dbbceddb39f81e54f01cc83b48d403b40274",
+   "complete": true
+  }
+ ]
+}
