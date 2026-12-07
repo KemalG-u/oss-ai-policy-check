@@ -1,0 +1,2122 @@
+{
+ "schema_version": "1",
+ "date": "2026-12-07",
+ "partial": false,
+ "tool": {
+  "name": "oss-ai-policy-check",
+  "version": "0.3.1",
+  "classifier": "rules"
+ },
+ "counts": {
+  "banned": 3,
+  "restricted": 19,
+  "possible": 55,
+  "disclosure-required": 43,
+  "needs-review": 61,
+  "permitted": 6,
+  "no-policy-found": 111,
+  "unreadable": 2
+ },
+ "repos": [
+  {
+   "repo": "public-apis/public-apis",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "6c553827338b609c462dc8142cd689631c66eb92",
+   "complete": true
+  },
+  {
+   "repo": "morluto/rea",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "3534ba835b3aec8edae5ab24f2ba471980b6bee4",
+   "complete": true
+  },
+  {
+   "repo": "freeCodeCamp/freeCodeCamp",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "f1d6d39de8b85e53b0ec4a3476a3890a68a5c741",
+   "complete": true
+  },
+  {
+   "repo": "EbookFoundation/free-programming-books",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "088fa531be93392bb78a15dcddaeb1da71edb79d",
+   "complete": true
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "8a563dffece3ad98f712e79836898da73ad2b901",
+   "complete": false
+  },
+  {
+   "repo": "nilbuild/developer-roadmap",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "2b4c613df666c96b51b25fcc9512de3f76636043",
+   "complete": true
+  },
+  {
+   "repo": "mattpocock/skills",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
+   "complete": true
+  },
+  {
+   "repo": "vinta/awesome-python",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "6980fe5618ebe6841bc17946baf10e2be4298569",
+   "complete": true
+  },
+  {
+   "repo": "obra/superpowers",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+   "complete": true
+  },
+  {
+   "repo": "affaan-m/ECC",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+   "complete": true
+  },
+  {
+   "repo": "deepseek-ai/deepseek-harness",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8",
+   "complete": true
+  },
+  {
+   "repo": "practical-tutorials/project-based-learning",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "d5481a6234a87c328beea13df74b486cdf13ac88",
+   "complete": true
+  },
+  {
+   "repo": "NousResearch/hermes-agent",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "694c8c0c1338225bc1267ccb3ffc3acc288f6437",
+   "complete": true
+  },
+  {
+   "repo": "torvalds/linux",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "292ac9b693fa0ccb541abb54c60a8507507ce364",
+   "complete": false
+  },
+  {
+   "repo": "react/react",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "1b7f0e2940856d3bf7aaf4be97b5f236691feec3",
+   "complete": true
+  },
+  {
+   "repo": "anomalyco/opencode",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "d2942d9702304a21aa6ea2b7ad4a4c20e103b008",
+   "complete": true
+  },
+  {
+   "repo": "TheAlgorithms/Python",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "30507bbe41397065728167fb09aa820f9fce8dc7",
+   "complete": true
+  },
+  {
+   "repo": "firecrawl/firecrawl",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "60e708c9588cdd027f24cd1b6de29abc0c6c3cb0",
+   "complete": true
+  },
+  {
+   "repo": "yt-dlp/yt-dlp",
+   "category": "banned",
+   "confidence": "high",
+   "commit_sha": "8a9aca7067428e6f51179854f51da86d2c8dfab9",
+   "complete": true
+  },
+  {
+   "repo": "n8n-io/n8n",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "3c9adfcdfbf49322e5b048473ab5a2675a59e534",
+   "complete": false
+  },
+  {
+   "repo": "ossu/computer-science",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "8f8272b1d378d31494240aa1d667aa6b045c6552",
+   "complete": true
+  },
+  {
+   "repo": "DietrichGebert/ponytail",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+   "complete": true
+  },
+  {
+   "repo": "anthropics/skills",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "complete": true
+  },
+  {
+   "repo": "massgravel/Microsoft-Activation-Scripts",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "6cfd6f455ffb4983ce567231d800f08c44c39f00",
+   "complete": true
+  },
+  {
+   "repo": "tensorflow/tensorflow",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "d86512d9919f8c5dd797d73b3d3726983a9389cb",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/markitdown",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+   "complete": true
+  },
+  {
+   "repo": "avelino/awesome-go",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "55112b70a7c07ee7b348b57efadbe849af50abfb",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/vscode",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "ef044cd8129309a931d530fae2f3810ea2671c92",
+   "complete": true
+  },
+  {
+   "repo": "ultraworkers/claw-code",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "61946162d3cf66c70ff774eded468e43ecd680cf",
+   "complete": true
+  },
+  {
+   "repo": "521xueweihan/HelloGitHub",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "10518f58df8ff9af85faab422975f7e124e310d9",
+   "complete": true
+  },
+  {
+   "repo": "ohmyzsh/ohmyzsh",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "2dee1cb94f5221de0bc13f4f3fa3680d58207f9e",
+   "complete": true
+  },
+  {
+   "repo": "ollama/ollama",
+   "category": "permitted",
+   "confidence": "low",
+   "commit_sha": "5823000cfc7ce4f4d30b291503eeedd0441a9510",
+   "complete": true
+  },
+  {
+   "repo": "Significant-Gravitas/AutoGPT",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "835eab3dfedacd392c73bd48cbdee6ef4187d926",
+   "complete": false
+  },
+  {
+   "repo": "CyC2018/CS-Notes",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "fee5d2f7394c75bd5fb61b110c05a12a1b64c30c",
+   "complete": true
+  },
+  {
+   "repo": "flutter/flutter",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "b83ab5fcd42aaa70398c5673f687eb7957676fe9",
+   "complete": true
+  },
+  {
+   "repo": "f/prompts.chat",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "7a507fe29baa092ccf620a97fbda2fbb10e840b9",
+   "complete": true
+  },
+  {
+   "repo": "twbs/bootstrap",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "36e9d48b0acabf91ed1415e9c669631b8d3e428c",
+   "complete": true
+  },
+  {
+   "repo": "msitarzewski/agency-agents",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "dca2ec4dfad654e7e0b355786aa79566ecdeb7d1",
+   "complete": true
+  },
+  {
+   "repo": "huggingface/transformers",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "81ebcb6fe79ae221d8f138d08b60112e68d9ef9f",
+   "complete": true
+  },
+  {
+   "repo": "clash-verge-rev/clash-verge-rev",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "83c93ec96c149f41c71963f6ad99a36897dfd54d",
+   "complete": true
+  },
+  {
+   "repo": "langgenius/dify",
+   "category": "permitted",
+   "confidence": "low",
+   "commit_sha": "563af64db6d7069acc265813e11fc21f015e585a",
+   "complete": true
+  },
+  {
+   "repo": "stablyai/orca",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "c9660b6d377bc994ec12592b25f4715dee17fb2e",
+   "complete": true
+  },
+  {
+   "repo": "open-webui/open-webui",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "926f826eaef6179c092a936eede6c7363e425975",
+   "complete": true
+  },
+  {
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "10228aa6ab781b803a3f3fe9e47c19344376d728",
+   "complete": true
+  },
+  {
+   "repo": "Snailclimb/JavaGuide",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "f3993c420faf3a762b0a3a0b9c7df5478191de3e",
+   "complete": false
+  },
+  {
+   "repo": "farion1231/cc-switch",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "9bdb7973b77b57e09e49d8a6422cbdde05e0613a",
+   "complete": true
+  },
+  {
+   "repo": "anthropics/claude-code",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "2bc9f90a9b120b87be901fc32c371b59728655ce",
+   "complete": true
+  },
+  {
+   "repo": "Graphify-Labs/graphify",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
+   "complete": true
+  },
+  {
+   "repo": "langflow-ai/langflow",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "effd1a5dd0e4db1aca3f97599be9b1ca18dacf58",
+   "complete": true
+  },
+  {
+   "repo": "Genymobile/scrcpy",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c939183a7cdca4599cee337e60bc0e147b6c9828",
+   "complete": true
+  },
+  {
+   "repo": "github/spec-kit",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "be0c8d65066b576ddf734ea7a58db0b45c0e0b0f",
+   "complete": true
+  },
+  {
+   "repo": "langchain-ai/langchain",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "e11ad78ae947025a0d280b114a5a1736baf09f3b",
+   "complete": true
+  },
+  {
+   "repo": "Comfy-Org/ComfyUI",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "237920dcce5b5c100e91789f9058c486ceeb60cc",
+   "complete": true
+  },
+  {
+   "repo": "harry0703/MoneyPrinterTurbo",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "0be66770674d811ae742798444a69544a29512fb",
+   "complete": true
+  },
+  {
+   "repo": "Shubhamsaboo/awesome-llm-apps",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "6927eee5c8d460b17bf44c05915d15ca9bd94098",
+   "complete": true
+  },
+  {
+   "repo": "iptv-org/iptv",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4f71ea171a900c8ff7300e105135d7727449e7bb",
+   "complete": true
+  },
+  {
+   "repo": "ripienaar/free-for-dev",
+   "category": "banned",
+   "confidence": "high",
+   "commit_sha": "b1b1d3600df75d2cfc3759fec8801901646abec1",
+   "complete": true
+  },
+  {
+   "repo": "vercel/next.js",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "0057522a0880c342522f59570ebb40b94567a625",
+   "complete": true
+  },
+  {
+   "repo": "garrytan/gstack",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "f771616319bffcaedf9fe02e79b96136d622dabf",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/PowerToys",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "7060cd09a87bc9b9ace904987ab21771bb7d9d27",
+   "complete": true
+  },
+  {
+   "repo": "ytdl-org/youtube-dl",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "41b8560994f9c9a6d1591cd48e0b5d768634b100",
+   "complete": true
+  },
+  {
+   "repo": "golang/go",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "2b4de274395bffe17f2754896191d80dca2752c0",
+   "complete": true
+  },
+  {
+   "repo": "ggml-org/llama.cpp",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "6606b17dd38199a6320ea788536ab14007ebe60c",
+   "complete": true
+  },
+  {
+   "repo": "openai/codex",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "837831438b6a20f8ac25bdc0d490d9b2d7fc6766",
+   "complete": true
+  },
+  {
+   "repo": "excalidraw/excalidraw",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4ad1c828a43f06a0526ac9c72d8a07031bce9891",
+   "complete": true
+  },
+  {
+   "repo": "rustdesk/rustdesk",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "634e41c450d33aee1cac6ce7013d685f89b33263",
+   "complete": true
+  },
+  {
+   "repo": "krahets/hello-algo",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "e6bd76fb753374929829a9cfb1d330d4c85ad82e",
+   "complete": true
+  },
+  {
+   "repo": "shadcn-ui/ui",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+   "complete": true
+  },
+  {
+   "repo": "Chalarangelo/30-seconds-of-code",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "bd756f8b2283a38560efe83cb30af38324d4e9e9",
+   "complete": true
+  },
+  {
+   "repo": "kubernetes/kubernetes",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "d576041686e15799e3a81389c1164bc1bbff0df7",
+   "complete": true
+  },
+  {
+   "repo": "react/react-native",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "a04d9cc4c5bec93223653914d001c4a33cfd9589",
+   "complete": true
+  },
+  {
+   "repo": "Leonxlnx/taste-skill",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+   "complete": true
+  },
+  {
+   "repo": "earendil-works/pi",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "00ba0b04dd87c8b7b7db5b7c0434d327ff8f9c88",
+   "complete": true
+  },
+  {
+   "repo": "TauricResearch/TradingAgents",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "647ae8b7dde9571767a466cae08fe4290ef58f22",
+   "complete": true
+  },
+  {
+   "repo": "JuliusBrussee/caveman",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c1b12c1771c2314a7f2ea0ec7d503f50e323f6c4",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/generative-ai-for-beginners",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "ba92d0892d41ff5b9a74d365426cca31fd79e58e",
+   "complete": true
+  },
+  {
+   "repo": "electron/electron",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "ec6e04945b217e661e38e00daa0a3118077884ac",
+   "complete": true
+  },
+  {
+   "repo": "nodejs/node",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "609ac8044a951bec1ab99687dfaf018e3931f9d3",
+   "complete": true
+  },
+  {
+   "repo": "pbakaus/impeccable",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "2c8eadfe116fd49e53ac8bc7e0b90495758335e5",
+   "complete": true
+  },
+  {
+   "repo": "addyosmani/agent-skills",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+   "complete": true
+  },
+  {
+   "repo": "browser-use/browser-use",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "30dffbb9285e7bd8d2c81698d8a4712d5953ada5",
+   "complete": true
+  },
+  {
+   "repo": "rust-lang/rust",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "2e58491e1b7ae529b8c9719bdad9bfac2b7f8d6f",
+   "complete": true
+  },
+  {
+   "repo": "2dust/v2rayN",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4300586bb803363a3fe6ff92e183e130cbf8c752",
+   "complete": true
+  },
+  {
+   "repo": "thedotmack/claude-mem",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+   "complete": true
+  },
+  {
+   "repo": "sherlock-project/sherlock",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "8d04b636979db6f0895c16e2526e7e21f0184526",
+   "complete": true
+  },
+  {
+   "repo": "godotengine/godot",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "5ba7e0ac415f3c73859c42241a0c4c174f7d29a1",
+   "complete": true
+  },
+  {
+   "repo": "immich-app/immich",
+   "category": "banned",
+   "confidence": "high",
+   "commit_sha": "a703878dd77033f004c065951ab13622e35190bf",
+   "complete": true
+  },
+  {
+   "repo": "mrdoob/three.js",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "0f9ea4b144ce62dc49cc1a5be9e97f5b4d5af3d5",
+   "complete": true
+  },
+  {
+   "repo": "jaywcjlove/awesome-mac",
+   "category": "permitted",
+   "confidence": "low",
+   "commit_sha": "a93c4d0e96722f3a5626945cd0ed45b4a1503ebe",
+   "complete": true
+  },
+  {
+   "repo": "paperclipai/paperclip",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "657d14a8708029326f3c1a7311df45b5c39bd275",
+   "complete": false
+  },
+  {
+   "repo": "Panniantong/Agent-Reach",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "8d9ecc1f5521fe7d223cde782aaa4005695e2671",
+   "complete": true
+  },
+  {
+   "repo": "supabase/supabase",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "9140cc71a49e5d90fd83ce740655bb5c661ec2ff",
+   "complete": true
+  },
+  {
+   "repo": "d3/d3",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "7b634fc81455388e8ac4c2f7fbf79b20e16b94a8",
+   "complete": true
+  },
+  {
+   "repo": "tauri-apps/tauri",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "4fcccafa583f080b1412bc6ca169770cbc8ba7af",
+   "complete": true
+  },
+  {
+   "repo": "papers-we-love/papers-we-love",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4d01c6b0969d29b6b512e910e7a379aa6262cf06",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/TypeScript",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "7141cc0b494f07bdb0171029644c51ac451e267f",
+   "complete": true
+  },
+  {
+   "repo": "nexu-io/open-design",
+   "category": "possible",
+   "confidence": "high",
+   "commit_sha": "de4359c6ee6b4f36f9585b7d6c146e26ccb7f2bf",
+   "complete": true
+  },
+  {
+   "repo": "fatedier/frp",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "7ec6ac82f2cb51c2090922f2c040df6418c3eab5",
+   "complete": true
+  },
+  {
+   "repo": "google-gemini/gemini-cli",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "8ba1fdb293b6647f5f66a0a2fe91cb590d16b6f6",
+   "complete": true
+  },
+  {
+   "repo": "rasbt/LLMs-from-scratch",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "b5b9b92639fe58c3469ea5b8298abc4d6d170ee8",
+   "complete": true
+  },
+  {
+   "repo": "axios/axios",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "1ac7a189c416c7ce37a3d876e3c04c20dcc79627",
+   "complete": true
+  },
+  {
+   "repo": "denoland/deno",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "2353841199ecc07fd8683da5b1619560ff04b1ac",
+   "complete": true
+  },
+  {
+   "repo": "D4Vinci/Scrapling",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "96d6aa5060e98cb1bebfceb96c95a7d947caebfa",
+   "complete": true
+  },
+  {
+   "repo": "ruvnet/RuView",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "ac573401e290f894bae13bf01d4b7cbda71b5995",
+   "complete": true
+  },
+  {
+   "repo": "pytorch/pytorch",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "4d633f72441727c9ad732fcd1e29e84a14b46ccd",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/terminal",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "74da6b602c25b333e24261e39fc39a3820ddd0d0",
+   "complete": true
+  },
+  {
+   "repo": "fastapi/fastapi",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "0124309edd2a59c8413716739e267c4f4e6e2d14",
+   "complete": true
+  },
+  {
+   "repo": "tt-a1i/archify",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "fb0725dfe2e5d9d43155c09e78d1cc6f4ab2ac0f",
+   "complete": true
+  },
+  {
+   "repo": "neovim/neovim",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "3e038128f52470d3d20ec0528ba6888d6d02a7ab",
+   "complete": true
+  },
+  {
+   "repo": "localsend/localsend",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "2da80e7877490586e5352262a3d96b59279b2c2a",
+   "complete": true
+  },
+  {
+   "repo": "NationalSecurityAgency/ghidra",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "2cd632d165458b778557647ad81bd0b3ac93b68e",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/playwright",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "2cfa0bc6777a4b385a39d02c398738c850f03602",
+   "complete": true
+  },
+  {
+   "repo": "angular/angular",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "37fba39d56fd05c71b39eaa5ebb3d1760863f1f9",
+   "complete": true
+  },
+  {
+   "repo": "ant-design/ant-design",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "01172fccec0748700dce620b3b275f3f60bf8862",
+   "complete": true
+  },
+  {
+   "repo": "mui/material-ui",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "eb5ec306519d879f57f56d2ee104a8ec395fc1b5",
+   "complete": true
+  },
+  {
+   "repo": "hacksider/Deep-Live-Cam",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "d021758deb8b3f4454b111c03caee6b6b2aa0740",
+   "complete": true
+  },
+  {
+   "repo": "tailwindlabs/tailwindcss",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "30cfc528020405fb69c28d3904758c3cb0e4fd96",
+   "complete": true
+  },
+  {
+   "repo": "vllm-project/vllm",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "74cb1dba2f1c6684105fa55e88de2df4bd0244c8",
+   "complete": true
+  },
+  {
+   "repo": "Stirling-Tools/Stirling-PDF",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c397f4c94453823d083739b43633f4db96bf432c",
+   "complete": true
+  },
+  {
+   "repo": "oven-sh/bun",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "b3072c3a40d5169b12617042107c0fdf6bab10b1",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/Web-Dev-For-Beginners",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "93b9967af14efd43246c713217dad40d7c27c2f5",
+   "complete": true
+  },
+  {
+   "repo": "heygen-com/hyperframes",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "cbeb8ba7d9dc60f9b1ce22ce95e1a40da730d79e",
+   "complete": true
+  },
+  {
+   "repo": "zed-industries/zed",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "344bcda06a42124147911e689684d48a8853ef6b",
+   "complete": true
+  },
+  {
+   "repo": "nvm-sh/nvm",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c5ed25a2e1bd700c9998db89810a08ff2e2b4621",
+   "complete": true
+  },
+  {
+   "repo": "odysseus-dev/odysseus",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "e3d13f40dadc60c6f717389b26ab9a6de9914919",
+   "complete": true
+  },
+  {
+   "repo": "puppeteer/puppeteer",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "030db590f237319caa8e263844952cece720be63",
+   "complete": true
+  },
+  {
+   "repo": "Egonex-AI/Understand-Anything",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+   "complete": true
+  },
+  {
+   "repo": "Ebony-Vinyl/dsh-our-free-model",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "280d2a499be52790aa6d73997e29ccb03fb5cf25",
+   "complete": true
+  },
+  {
+   "repo": "louislam/uptime-kuma",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "d8e08ffb17a8ce7bfffaf362e303fb4f60be2048",
+   "complete": true
+  },
+  {
+   "repo": "infiniflow/ragflow",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "79b9893fa06678f5a7afd5ea218ffd81fbb6468e",
+   "complete": true
+  },
+  {
+   "repo": "OpenHands/OpenHands",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "1e2037a643dd9e18e2e4dd6624f0e178fe25e12c",
+   "complete": true
+  },
+  {
+   "repo": "PaddlePaddle/PaddleOCR",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "5cf92330404ea5860077b488557bdce2268e980e",
+   "complete": true
+  },
+  {
+   "repo": "astral-sh/uv",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "03d0f8f8fec327067e9295136b3308018d76faee",
+   "complete": true
+  },
+  {
+   "repo": "home-assistant/core",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "9554a522fadbe430b0e3bea430cf71b7ec8f7efd",
+   "complete": true
+  },
+  {
+   "repo": "cheaper-inference/OmniRoute",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "e4677a110511f8702168ee98852d666f6d1e6ce5",
+   "complete": false
+  },
+  {
+   "repo": "microsoft/ML-For-Beginners",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "8e5c0dfffdb56181450363f9ccd880bc69737ae8",
+   "complete": true
+  },
+  {
+   "repo": "modelcontextprotocol/servers",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+   "complete": true
+  },
+  {
+   "repo": "storybookjs/storybook",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "925c7d74b76dc291e1922eceafefe54af7dc2cde",
+   "complete": true
+  },
+  {
+   "repo": "opencv/opencv",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "578562b8f4451a52a50a826b7215f71cc165b41e",
+   "complete": true
+  },
+  {
+   "repo": "bitcoin/bitcoin",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "f81190c0bed3584858c51a7c07588f1b8d5b3f10",
+   "complete": true
+  },
+  {
+   "repo": "koala73/worldmonitor",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "9395765efd3c2d8df37f877e00de43d5a7a38b78",
+   "complete": true
+  },
+  {
+   "repo": "syncthing/syncthing",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "072e0ea930e453799689d9492ba6b8d86daaef86",
+   "complete": true
+  },
+  {
+   "repo": "pingdotgg/t3code",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "4ef5996fedc012718d5a51a08244e55e8fc350a5",
+   "complete": true
+  },
+  {
+   "repo": "mermaid-js/mermaid",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "07a4df85aabd3a72b192095706fdc4f9eeb6602c",
+   "complete": true
+  },
+  {
+   "repo": "django/django",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "6627fe5101667a292bc47f62f37edc49eb593207",
+   "complete": true
+  },
+  {
+   "repo": "gohugoio/hugo",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "11898832e075404247e5de9b126f41291d111925",
+   "complete": true
+  },
+  {
+   "repo": "sveltejs/svelte",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "653d2d0216a2c45b61b762421caaf0bd8b8104a4",
+   "complete": true
+  },
+  {
+   "repo": "gin-gonic/gin",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+   "complete": true
+  },
+  {
+   "repo": "datawhalechina/hello-agents",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c52b39dc875ca67b973dfbb3ffa8b9b675654e77",
+   "complete": true
+  },
+  {
+   "repo": "rtk-ai/rtk",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "15bbde24ccd73d2c823edafad5037915133fed47",
+   "complete": true
+  },
+  {
+   "repo": "unclecode/crawl4ai",
+   "category": "permitted",
+   "confidence": "high",
+   "commit_sha": "4e4bab5d44a7557eb403f137ec589833368a3e38",
+   "complete": true
+  },
+  {
+   "repo": "career-ops-hq/career-ops",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "6dbc19c4464dbbd53326deda877342c9899c241d",
+   "complete": true
+  },
+  {
+   "repo": "lobehub/lobehub",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "e57d54475387590d6d49ed633b242aa56e33beca",
+   "complete": true
+  },
+  {
+   "repo": "bytedance/deer-flow",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "c94f2c4814d7ba1eb63f9b26146a9ba1785a95c6",
+   "complete": true
+  },
+  {
+   "repo": "OpenMontageInc/OpenMontage",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745",
+   "complete": true
+  },
+  {
+   "repo": "laravel/laravel",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "f32d7019cbd0ab0c378b3154c551d0c60c553ebc",
+   "complete": true
+  },
+  {
+   "repo": "junegunn/fzf",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4ed1e6e8ce1d92845c2639cd7a6c7d8246f46238",
+   "complete": true
+  },
+  {
+   "repo": "opendatalab/MinerU",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "a42ef86cf9a92406685607ace87eb953891b1d16",
+   "complete": true
+  },
+  {
+   "repo": "vitejs/vite",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "c126c33a8bf9d7b7ad0adce2a37d8b434c6a76c3",
+   "complete": true
+  },
+  {
+   "repo": "realworld-apps/realworld",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4248dbe042138a357578c15a655a38c12abba353",
+   "complete": true
+  },
+  {
+   "repo": "jesseduffield/lazygit",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "04325fff5c79c357c3935ac698d6c01a06755d2d",
+   "complete": true
+  },
+  {
+   "repo": "storytold/photocraft",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "e4f0795d0bead21e7749d96ea576824d3efc9bd5",
+   "complete": true
+  },
+  {
+   "repo": "swisskyrepo/PayloadsAllTheThings",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "b3b51d7238064826a70892bbc25cd91b971b9765",
+   "complete": true
+  },
+  {
+   "repo": "ruvnet/ruflo",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "f6146964fd638be401e5c06df6cfa017347577dd",
+   "complete": true
+  },
+  {
+   "repo": "hugohe3/ppt-master",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "5f8021c2a2d2b14416f0e309f3bced4a15fa5a96",
+   "complete": true
+  },
+  {
+   "repo": "toeverything/AFFiNE",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "6cee4f527fac79196630681d36534cf995d8b4f7",
+   "complete": true
+  },
+  {
+   "repo": "tonsky/FiraCode",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "5374c782344b36eaf1dda39247f9140bc653aa98",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/ai-agents-for-beginners",
+   "category": "unreadable",
+   "confidence": "low",
+   "commit_sha": "aab2f40139c776699a2f46961ac99c8438c3c184",
+   "complete": false
+  },
+  {
+   "repo": "spring-projects/spring-boot",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "95d5c2990298404e74842a485a9062541c86a712",
+   "complete": true
+  },
+  {
+   "repo": "rohitg00/ai-engineering-from-scratch",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "31b15de75b93b3f679e68a6c970d9b6f01ea5f86",
+   "complete": true
+  },
+  {
+   "repo": "netdata/netdata",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "75f9c06e3d90d45c3aa23ae51fe42d4f68730a55",
+   "complete": true
+  },
+  {
+   "repo": "unslothai/unsloth",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "29a5bdd5e0eb5cdb49fbd4f57638df182081ff95",
+   "complete": true
+  },
+  {
+   "repo": "headroomlabs-ai/headroom",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "d72e56fbbc58373058f89fd8476604e6f1baaefa",
+   "complete": true
+  },
+  {
+   "repo": "ventoy/Ventoy",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "532782e6b8514baca1773b781b3f3a57a040019f",
+   "complete": true
+  },
+  {
+   "repo": "hoppscotch/hoppscotch",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "f690151d3f262c97305f87ddf141c6c39699b21e",
+   "complete": true
+  },
+  {
+   "repo": "obsproject/obs-studio",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "d6101e1a8a38447f10eddc434c30f347ea827452",
+   "complete": true
+  },
+  {
+   "repo": "AppFlowy-IO/AppFlowy",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93",
+   "complete": true
+  },
+  {
+   "repo": "caddyserver/caddy",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "23ef0d17ecbf79da414e48e2918886d4d1356d34",
+   "complete": true
+  },
+  {
+   "repo": "cathrynlavery/diagram-design",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "bba73a8115d619bf7b48256b1bf81d5351f26463",
+   "complete": true
+  },
+  {
+   "repo": "anuraghazra/github-readme-stats",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "54a7985aeefda00d5eadb55b80c17c7f976c37d2",
+   "complete": true
+  },
+  {
+   "repo": "doocs/advanced-java",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "9ea42df9fa11f9db5617e9e0b863316f36939818",
+   "complete": true
+  },
+  {
+   "repo": "elastic/elasticsearch",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "2c6bb7daa0ec546a260e9a48de00f819d0ed67e3",
+   "complete": true
+  },
+  {
+   "repo": "eternity4719/HowToLiveBetter",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "5611283dc9421f2b8510399554d78519a6b10bc1",
+   "complete": true
+  },
+  {
+   "repo": "grafana/grafana",
+   "category": "permitted",
+   "confidence": "high",
+   "commit_sha": "97d06fba949bfda2f735a28ac668431b4032f088",
+   "complete": true
+  },
+  {
+   "repo": "redis/redis",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "ff28c55fcc15a84016b2e5571713406d09b8fc01",
+   "complete": true
+  },
+  {
+   "repo": "tesseract-ocr/tesseract",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "043c237ba0027aa836be7a94813dfbded8e24bb1",
+   "complete": true
+  },
+  {
+   "repo": "openai/openai-cookbook",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "dfd760b4de0bd175b51ad05b9b5260c36dfea09c",
+   "complete": true
+  },
+  {
+   "repo": "tw93/Mole",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "a126c782eab4e7565333194ef7de5fba421ca6a0",
+   "complete": true
+  },
+  {
+   "repo": "ocornut/imgui",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "9b0df6c9b64b125db21dc9276cb502eae8fd7302",
+   "complete": true
+  },
+  {
+   "repo": "typicode/json-server",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "89a34a44b7a6a5311dc84f3b8a1b8b45c0905aea",
+   "complete": true
+  },
+  {
+   "repo": "juliangarnier/anime",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "7c07a1fe1c6d434164261cfc54ba78f809b9f9f5",
+   "complete": true
+  },
+  {
+   "repo": "danielmiessler/SecLists",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "c2920da8a685ea1a0c88ddbe0898a650b006ba5d",
+   "complete": true
+  },
+  {
+   "repo": "thedaviddias/Front-End-Checklist",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "4bab469fa87246679a299596e619e730a174e1f9",
+   "complete": true
+  },
+  {
+   "repo": "nektos/act",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "9ae6f10002ba61c3af7112d2a2df1458e22d872a",
+   "complete": true
+  },
+  {
+   "repo": "moby/moby",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "b33fe34839bab1cf65323dfc413a54eeaae137c9",
+   "complete": true
+  },
+  {
+   "repo": "protocolbuffers/protobuf",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "32ba43ca7d1bf0da67009940605d4140f9229d09",
+   "complete": true
+  },
+  {
+   "repo": "dani-garcia/vaultwarden",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "388b74eb4f337a72b0c0a6e7d0e373279603ee8e",
+   "complete": true
+  },
+  {
+   "repo": "microsoft/AI-For-Beginners",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "1ff3c870707ec312f4c4a3bba4eaf0d9e06456a3",
+   "complete": true
+  },
+  {
+   "repo": "byoungd/up",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "dc69fc88bf323c1bd789f8f9a1a77e1b59c1914c",
+   "complete": false
+  },
+  {
+   "repo": "BurntSushi/ripgrep",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+   "complete": true
+  },
+  {
+   "repo": "LadybirdBrowser/ladybird",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "a649dac11e9f2cd7bb4c8e5dda131b32b0585c41",
+   "complete": true
+  },
+  {
+   "repo": "swiftlang/swift",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "0a9f636ec046d37b6fdc1d8d30a6731c160ef628",
+   "complete": true
+  },
+  {
+   "repo": "gorhill/uBlock",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "97914bd8228b50095c90e3b244d76c8bf86f3278",
+   "complete": true
+  },
+  {
+   "repo": "expressjs/express",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+   "complete": true
+  },
+  {
+   "repo": "shanraisshan/claude-code-best-practice",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "1ee3164a32384c744d74f8bfb8c282b6cc0c6c4a",
+   "complete": true
+  },
+  {
+   "repo": "FFmpeg/FFmpeg",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "20ecb7c5bf8e00165e8248580325802a4a7a7466",
+   "complete": true
+  },
+  {
+   "repo": "openinterpreter/openinterpreter",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "93af71e732622898d4050e6223203bba955c2187",
+   "complete": true
+  },
+  {
+   "repo": "Mintplex-Labs/anything-llm",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "e41240c4264681df90fc56b62f7900021b5c2a2e",
+   "complete": true
+  },
+  {
+   "repo": "bilawalsidhu/gods-eye-view",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "e4f7698012d547885ca7a2f344e150b1a652bcae",
+   "complete": true
+  },
+  {
+   "repo": "prometheus/prometheus",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "c50088ffe0041069b2efd7dc3d24aa3a1d2df557",
+   "complete": true
+  },
+  {
+   "repo": "coollabsio/coolify",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "d79e91c97e90f9dbf2de907a9a2708fbdba9544b",
+   "complete": true
+  },
+  {
+   "repo": "Nutlope/hallmark",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+   "complete": true
+  },
+  {
+   "repo": "chartjs/Chart.js",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "027cc91d6ef936d545bb4eb630aecf298240c02a",
+   "complete": true
+  },
+  {
+   "repo": "concord-net/FlClash",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "deba70d80d2af509171f9c6465de9d14719f0399",
+   "complete": true
+  },
+  {
+   "repo": "TheAlgorithms/Java",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "b595fda309b6b2ad5b7f3f4d3be28fa1824f0a07",
+   "complete": true
+  },
+  {
+   "repo": "2dust/v2rayNG",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "4395e2d19bcdc1e0ab330beadeaca779e18d9181",
+   "complete": true
+  },
+  {
+   "repo": "ChrisTitusTech/winutil",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "b1b01a53c6251930d719935ecd84e0eaf318669e",
+   "complete": true
+  },
+  {
+   "repo": "alacritty/alacritty",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "966f93a352aefc06ab26de9f34a5e85ab0e77a8a",
+   "complete": true
+  },
+  {
+   "repo": "warpdotdev/warp",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "46ce2b203bfefa4fb11b05abffcca2dc1d22f07f",
+   "complete": true
+  },
+  {
+   "repo": "webpack/webpack",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "dcb5414869c4d9b3fe4069d4fd7e5528d879ca33",
+   "complete": true
+  },
+  {
+   "repo": "traefik/traefik",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "43b27758c5ffc5fd92f50652fa1bcb7a4d97cf2b",
+   "complete": true
+  },
+  {
+   "repo": "ghostty-org/ghostty",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "e92100b9874c33aa8a1d6b27304a19758ca42e04",
+   "complete": true
+  },
+  {
+   "repo": "rust-lang/rustlings",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "ba42550039291fd76ac538bae950c6711260059e",
+   "complete": true
+  },
+  {
+   "repo": "coreyhaines31/marketingskills",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+   "complete": true
+  },
+  {
+   "repo": "Raphire/Win11Debloat",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "a4549167bbae9729d57a49643cfc4dca9f64e009",
+   "complete": true
+  },
+  {
+   "repo": "git/git",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "2fbb48669fb5d142124e5f71cb194163dfd392c6",
+   "complete": true
+  },
+  {
+   "repo": "topjohnwu/Magisk",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "a212cd92b74174f87c720ff849461a90943b382f",
+   "complete": true
+  },
+  {
+   "repo": "jgraph/drawio-desktop",
+   "category": "unreadable",
+   "confidence": "low",
+   "commit_sha": null,
+   "complete": false
+  },
+  {
+   "repo": "tw93/Pake",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "3e744f142186337d297d7f936dd1c94f8d7bdccb",
+   "complete": true
+  },
+  {
+   "repo": "boykopovar/AnyPS5",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "312617171ce53b43554a1889095334860c436353",
+   "complete": false
+  },
+  {
+   "repo": "penpot/penpot",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "a290dbcee6d327fbc6f5afd2da01c287df8a6baa",
+   "complete": true
+  },
+  {
+   "repo": "pi-hole/pi-hole",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "f7c0220e63e753c664a1ec08d42d6b647b86005d",
+   "complete": true
+  },
+  {
+   "repo": "sharkdp/bat",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "dc4bae36f68bffc2d99da18c4e4b54a98a8587e8",
+   "complete": true
+  },
+  {
+   "repo": "rclone/rclone",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "2884f218a14ffca51dee2b29eca395b1e4c0d020",
+   "complete": true
+  },
+  {
+   "repo": "FuelLabs/sway",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "2ce2b31118efa701fb21c1c2e2a4ad9f32ba5e9c",
+   "complete": true
+  },
+  {
+   "repo": "starship/starship",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "80e08c3f8e8f0d56e905ae3d5d3305dff66e0bcf",
+   "complete": true
+  },
+  {
+   "repo": "rust-unofficial/awesome-rust",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "c3ef2cb0988cc5e848e0c6a088e3c77e56c6481b",
+   "complete": true
+  },
+  {
+   "repo": "h5bp/Front-end-Developer-Interview-Questions",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "df6ff7e66a42a3e645f3511e643f42e6288b634b",
+   "complete": true
+  },
+  {
+   "repo": "spring-projects/spring-framework",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "2f596edabdc036ccbcaed748b6a45fad2951b918",
+   "complete": true
+  },
+  {
+   "repo": "jellyfin/jellyfin",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "e0efd60173177e6c9b8e6b6ac221c101d078aec4",
+   "complete": true
+  },
+  {
+   "repo": "router-for-me/CLIProxyAPI",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "b2e9927fc1f8be7e4c801f1bec58a8fe6c2a3f00",
+   "complete": true
+  },
+  {
+   "repo": "jquery/jquery",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "3a0ae6f4539985d5140a408d2d188b0ea7b2b22d",
+   "complete": true
+  },
+  {
+   "repo": "meilisearch/meilisearch",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "94a613c7958f3da90495a2950772392cd77ca247",
+   "complete": true
+  },
+  {
+   "repo": "go-gitea/gitea",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "024115b2285154204501138b14da0fc730564902",
+   "complete": true
+  },
+  {
+   "repo": "multica-ai/multica",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "1354e151e17647fe4f457547ce7b1a287e87939f",
+   "complete": true
+  },
+  {
+   "repo": "rails/rails",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "242df9bcd122ed221e37bd19bf37fa0d511319b9",
+   "complete": true
+  },
+  {
+   "repo": "bannedbook/fanqiang",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "ad8eb93ee0aa1322a1290b93015372ee6d6bf683",
+   "complete": true
+  },
+  {
+   "repo": "alibaba/open-code-review",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "22cfc246eec3436e19716c3f2af8a3d7a4bbbf38",
+   "complete": true
+  },
+  {
+   "repo": "typst/typst",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "695ff9bbe3b5f24a28e57d147338c1cfc6f967b2",
+   "complete": true
+  },
+  {
+   "repo": "h5bp/html5-boilerplate",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "257742f715f4b495ae6547fc0be1c82233e0c64b",
+   "complete": true
+  },
+  {
+   "repo": "aaif-goose/goose",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "fa09753f35bfbfc42686c79b2f7e59268ceb9e56",
+   "complete": true
+  },
+  {
+   "repo": "obsidianmd/obsidian-skills",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+   "complete": true
+  },
+  {
+   "repo": "FuelLabs/fuel-core",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "8bd82d4d1ff4e6da7a0e9febbe96e6a864d79f1f",
+   "complete": true
+  },
+  {
+   "repo": "PowerShell/PowerShell",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "a9cd0454d4d8e47d158b36b913dd3b73638ed01c",
+   "complete": true
+  },
+  {
+   "repo": "WerWolv/ImHex",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "59f1b314f54fee1f5a42ad54687ddc72190b1bb9",
+   "complete": true
+  },
+  {
+   "repo": "ggml-org/whisper.cpp",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "197887742188b0ca0368e350b6815e57a80e1375",
+   "complete": true
+  },
+  {
+   "repo": "gatsbyjs/gatsby",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "0ac6c88a72c4dfd4d541e3ac43c664343e8e15b6",
+   "complete": true
+  },
+  {
+   "repo": "anthropics/claude-cookbooks",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3",
+   "complete": true
+  },
+  {
+   "repo": "vercel-labs/agent-browser",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
+   "complete": true
+  },
+  {
+   "repo": "azl397985856/leetcode",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "9657817c40b6847587e21cd9e65f57eebe507940",
+   "complete": true
+  },
+  {
+   "repo": "romkatv/powerlevel10k",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "610ca4e33874c424acf85b3a533b0a63ba92dfdb",
+   "complete": true
+  },
+  {
+   "repo": "JustVugg/colibri",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+   "complete": true
+  },
+  {
+   "repo": "wagoodman/dive",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "a998451ea66676a37ec7fe690e0256db0f839004",
+   "complete": true
+  },
+  {
+   "repo": "herdrdev/herdr",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+   "complete": true
+  },
+  {
+   "repo": "dockur/windows",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "013ea27498e0e820a46b3861a0fa047d5b19d846",
+   "complete": true
+  },
+  {
+   "repo": "Niko1221/Strata",
+   "category": "permitted",
+   "confidence": "low",
+   "commit_sha": "209be8e612f987e3f1ccb76f74e2dd16368106eb",
+   "complete": true
+  },
+  {
+   "repo": "mozilla/pdf.js",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "ea88574477e5de8e5150930f61637b05e64f575f",
+   "complete": true
+  },
+  {
+   "repo": "poteto/hiring-without-whiteboards",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "f557f8d0481d18022a0451c4568c08a927268a1d",
+   "complete": true
+  },
+  {
+   "repo": "JetBrains/kotlin",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "7bdc52c284043efaa9404d0a1d27b2f51094d683",
+   "complete": true
+  },
+  {
+   "repo": "DavidHDev/react-bits",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c58b18c20c0ef0e22a22b01fec3ae2ff59f5d5e3",
+   "complete": true
+  },
+  {
+   "repo": "jesseduffield/lazydocker",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "596fd59df6b088bb1e38c5bb08cd4fbf28b3ebfb",
+   "complete": true
+  },
+  {
+   "repo": "QuantumNous/new-api",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "6e40d9a639ff048ac4e0ac6634b724a8c16215cb",
+   "complete": true
+  },
+  {
+   "repo": "etcd-io/etcd",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "ba12fade988899cbf8e708feb38d23b0954f4587",
+   "complete": true
+  },
+  {
+   "repo": "dbeaver/dbeaver",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "4d588a13358ecfd0c2350df62241dad817649bbd",
+   "complete": true
+  },
+  {
+   "repo": "prettier/prettier",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "4ee3d36b3fd31532c11f41ce8e75b11dfea1fa2e",
+   "complete": true
+  },
+  {
+   "repo": "apple/container",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "6b603f16e0a0e66ec1aa2f835bcbad5d2682567c",
+   "complete": true
+  },
+  {
+   "repo": "skylot/jadx",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "44e563d95aaabdc510ca7d9195632a7d9d338da4",
+   "complete": true
+  },
+  {
+   "repo": "google/guava",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "d99e36da947b20b7d6067f13d1b087dab0758476",
+   "complete": true
+  },
+  {
+   "repo": "astral-sh/ruff",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "2fe4d7aeb184ccbb0c2ced6b47588aba6be74e51",
+   "complete": true
+  },
+  {
+   "repo": "serhii-londar/open-source-mac-os-apps",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "218b0a55bcbfcc314e6b88267a61d43f6c4b0bba",
+   "complete": true
+  },
+  {
+   "repo": "ethereum/go-ethereum",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "91bc0a9482cbab7c2f05696eb73dd4b9a0fea5b1",
+   "complete": true
+  },
+  {
+   "repo": "ClickHouse/ClickHouse",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "512a233a6ddbba077b1ce7a78ce38f2aec844bf0",
+   "complete": true
+  },
+  {
+   "repo": "MHSanaei/3x-ui",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "9d58eb7b31fdb4e25e663cbfe8a48ecc4cac484f",
+   "complete": true
+  },
+  {
+   "repo": "team-spotube/spotube",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "29cf840cb8f68a7c31e4dcb34aa0b55ddc0a65fd",
+   "complete": true
+  },
+  {
+   "repo": "nlohmann/json",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "0d64be771432e05b25eca119918c666cf8e9aa0e",
+   "complete": true
+  },
+  {
+   "repo": "tmux/tmux",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "ad13dba9dc5854290fb84954c37d01bd35a31312",
+   "complete": true
+  },
+  {
+   "repo": "metabase/metabase",
+   "category": "needs-review",
+   "confidence": "low",
+   "commit_sha": "48cabf967838a5a0128e18ee9fc92a0072b6483c",
+   "complete": true
+  },
+  {
+   "repo": "mudler/LocalAI",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "4b00234105610737400bfc73ba08c01021122c71",
+   "complete": true
+  },
+  {
+   "repo": "huginn/huginn",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "c769b539642887c6d7b4ac13e474a402d0a925f5",
+   "complete": true
+  },
+  {
+   "repo": "mastodon/mastodon",
+   "category": "restricted",
+   "confidence": "high",
+   "commit_sha": "ab887225484f536d617f6bce2fb209a550853a94",
+   "complete": true
+  },
+  {
+   "repo": "Homebrew/brew",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "50a67431c7490558a79f20fa351e7d5319282629",
+   "complete": true
+  },
+  {
+   "repo": "AlistGo/alist",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "92e745360766cce32564f94a468cb576f577d27e",
+   "complete": true
+  },
+  {
+   "repo": "hashicorp/terraform",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "443ebd734f18bd3a2344e66ed6cadc5de184c6a4",
+   "complete": true
+  },
+  {
+   "repo": "x64dbg/x64dbg",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "e77968e1d34efdda59ca50260a4d1dcfdfbca5fa",
+   "complete": true
+  },
+  {
+   "repo": "bevyengine/bevy",
+   "category": "disclosure-required",
+   "confidence": "low",
+   "commit_sha": "3bd7fa05029ce127e5e8438d04aa704a30d2a114",
+   "complete": true
+  },
+  {
+   "repo": "jgthms/bulma",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
+   "complete": true
+  },
+  {
+   "repo": "DeusData/codebase-memory-mcp",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "d561017df46987c49c5ae7704cba4abfa4dd5d66",
+   "complete": true
+  },
+  {
+   "repo": "bigskysoftware/htmx",
+   "category": "no-policy-found",
+   "confidence": "high",
+   "commit_sha": "51c3e67bcedc5568b2a968b079888f13aedf4eb7",
+   "complete": true
+  },
+  {
+   "repo": "storytold/craft-anything",
+   "category": "possible",
+   "confidence": "low",
+   "commit_sha": "bb3209f684b1c46c7bb03a7786a9bef06c02738a",
+   "complete": true
+  },
+  {
+   "repo": "JuliaLang/julia",
+   "category": "disclosure-required",
+   "confidence": "high",
+   "commit_sha": "69ce1f6a7e7e33c1b1748131a32e3184b8a18ff2",
+   "complete": true
+  }
+ ]
+}
