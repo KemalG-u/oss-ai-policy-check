@@ -1,0 +1,140 @@
+# Claim protocol for agent-ready issues: /claim, /release <note>, /heartbeat, daily stale sweep.
+# State lives in GitHub only: the label plus a marker comment written by github-actions[bot].
+# Comment text is untrusted data: it is parsed in the script and never interpolated into a shell.
+name: agent-claim
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+# One run per issue at a time. GitHub keeps only one queued run per group, so a /claim can be dropped:
+# the claimant must see the bot's reply before starting work, and comment again if none arrives.
+concurrency:
+  group: agent-claim-${{ github.event.issue.number || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    if: github.event_name != 'issue_comment' || (!github.event.issue.pull_request && github.event.comment.user.type != 'Bot')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        with:
+          script: |
+            const L = { ready: 'agent-ready', claimed: 'agent-claimed', stale: 'stale-claim' };
+            const BOT = 'github-actions[bot]', STALE_H = 72, COOLDOWN_D = 7, MAX_OPEN = 1;
+            const { owner, repo } = context.repo, gh = github.rest;
+            const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+            const clean = (s) => String(s || '').replace(/@/g, '@\u200b').replace(/[<>\r\n]+/g, ' ').trim().slice(0, 200);
+            const marker = (o) => `<!-- agent-claim ${JSON.stringify(o).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')} -->`;
+            const MARK = /<!-- agent-claim (\{.*?\}) -->/g;
+            const pure = ({ comment_id, body, ...rest }) => rest;
+            const say = (n, body) => gh.issues.createComment({ owner, repo, issue_number: n, body });
+            const swap = async (n, add, remove) => {
+              for (const name of remove) await gh.issues.removeLabel({ owner, repo, issue_number: n, name }).catch(() => {});
+              if (add.length) await gh.issues.addLabels({ owner, repo, issue_number: n, labels: add });
+            };
+
+            // Lease history: markers written by the bot only (anyone else's marker is forgeable).
+            async function leases(n) {
+              const cs = await github.paginate(gh.issues.listComments, { owner, repo, issue_number: n, per_page: 100 });
+              const all = [];
+              for (const c of cs) {
+                if (c.user?.login !== BOT) continue;
+                for (const m of c.body.matchAll(MARK)) {
+                  try { all.push({ ...JSON.parse(m[1]), comment_id: c.id, body: c.body }); } catch { /* ignore a bad marker */ }
+                }
+              }
+              const cur = all.at(-1) || null;
+              return { all, cur, active: cur?.state === 'active' ? cur : null };
+            }
+
+            async function free(n, lease, state, note, extra = []) {
+              const t = new Date().toISOString();
+              await gh.issues.removeAssignees({ owner, repo, issue_number: n, assignees: [lease.user] }).catch(() => {});
+              await swap(n, [L.ready, ...extra], [L.claimed]);
+              const why = state === 'stale' ? `expired (no heartbeat and no linked PR for ${STALE_H} h)` : 'released';
+              await say(n, `${marker({ ...pure(lease), state, ended: t, note })}\nClaim by @${lease.user} ${why}; the issue is back to \`${L.ready}\`.${note ? `\nNote: ${note}` : ''}`);
+            }
+
+            async function openClaims(user, except) {
+              const issues = await github.paginate(gh.issues.listForRepo, { owner, repo, labels: L.claimed, state: 'open', per_page: 100 });
+              let k = 0;
+              for (const i of issues) {
+                if (i.pull_request || i.number === except) continue;
+                const { active } = await leases(i.number);
+                if (active && same(active.user, user)) k++;
+              }
+              return k;
+            }
+
+            async function hasOpenPr(n) {
+              const ev = await github.paginate(gh.issues.listEventsForTimeline, { owner, repo, issue_number: n, per_page: 100 });
+              return ev.some((e) => e.event === 'cross-referenced' && e.source?.issue?.pull_request && e.source.issue.state === 'open');
+            }
+
+            async function command() {
+              const { issue, comment } = context.payload;
+              const line = comment.body.split(/\r?\n/).map((s) => s.trim()).find(Boolean) || '';
+              const m = /^\/(claim|release|heartbeat)(?:[ \t]+(.*))?$/.exec(line);
+              if (!m) return;
+              const cmd = m[1], arg = clean(m[2]), user = comment.user.login, n = issue.number;
+              const maintainer = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(comment.author_association);
+              const react = (content) => gh.reactions.createForIssueComment({ owner, repo, comment_id: comment.id, content });
+              const no = async (why) => { await react('-1'); await say(n, `@${user} \`/${cmd}\` refused: ${why}`); };
+              const { all, active } = await leases(n);
+              const mine = active && same(active.user, user);
+
+              if (cmd === 'claim') {
+                if (issue.state !== 'open') return no('the issue is closed.');
+                if (mine) return react('+1'); // idempotent
+                if (active) return no(`already claimed by @${active.user}.`);
+                if (!issue.labels.some((l) => l.name === L.ready)) return no(`the issue is not labelled \`${L.ready}\`.`);
+                const cool = all.find((x) => x.state === 'stale' && same(x.user, user) && Date.now() - Date.parse(x.ended) < COOLDOWN_D * 864e5);
+                if (cool) return no(`your earlier claim on this issue expired less than ${COOLDOWN_D} days ago.`);
+                const k = await openClaims(user, n);
+                if (k >= MAX_OPEN) return no(`you already hold ${k} open claim (limit ${MAX_OPEN}). Finish it or \`/release <note>\` it first.`);
+                const r = await gh.issues.addAssignees({ owner, repo, issue_number: n, assignees: [user] }).catch(() => null);
+                const assigned = !!r?.data.assignees?.some((a) => same(a.login, user));
+                const t = new Date().toISOString();
+                await swap(n, [L.claimed], [L.ready, L.stale]);
+                await react('+1');
+                await say(n, `${marker({ state: 'active', user, at: t, hb: t })}\nclaimed by @${user}${assigned ? ' (assigned)' : ' (recorded here: GitHub would not assign this account)'}.\n` +
+                  `Open a draft PR with \`Closes #${n}\` within ${STALE_H} h, or send \`/heartbeat\` to keep the claim. Use \`/release <note>\` to hand it back.`);
+              } else if (cmd === 'heartbeat') {
+                if (!mine) return no('you do not hold an active claim on this issue.');
+                const t = new Date().toISOString();
+                const body = active.body.replace(MARK, () => marker({ ...pure(active), hb: t }));
+                await gh.issues.updateComment({ owner, repo, comment_id: active.comment_id, body });
+                await react('+1');
+              } else {
+                if (!active) return no('there is no active claim on this issue.');
+                if (!mine && !maintainer) return no('only the claimant or a maintainer can release a claim.');
+                if (!arg) return no('add a handover note, for example `/release done so far: ..., branch: ..., blocked by: ...`.');
+                await react('+1');
+                await free(n, active, 'released', arg);
+              }
+            }
+
+            async function sweep() {
+              const issues = await github.paginate(gh.issues.listForRepo, { owner, repo, labels: L.claimed, state: 'open', per_page: 100 });
+              for (const i of issues) {
+                if (i.pull_request) continue;
+                const { active } = await leases(i.number);
+                if (!active) continue;
+                const last = Math.max(Date.parse(active.at), Date.parse(active.hb || active.at));
+                if (Date.now() - last < STALE_H * 36e5) continue;
+                if (await hasOpenPr(i.number)) continue; // a linked open PR: the maintainer decides
+                await free(i.number, active, 'stale', '', [L.stale]);
+              }
+            }
+
+            if (context.eventName === 'issue_comment') await command();
+            else await sweep();

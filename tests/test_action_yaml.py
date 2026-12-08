@@ -139,7 +139,7 @@ class ActionFilesTest(unittest.TestCase):
         return [ACTION, *_workflow_files()]
 
     def test_expected_workflows_exist(self):
-        for name in ("ci.yml", "self-test.yml", "release.yml", "scorecard.yml", "index.yml"):
+        for name in ("ci.yml", "self-test.yml", "release.yml", "scorecard.yml", "index.yml", "agent-claim.yml"):
             self.assertTrue((WORKFLOWS / name).is_file(), name)
         self.assertTrue(DEPENDABOT.is_file())
 
@@ -164,14 +164,17 @@ class ActionFilesTest(unittest.TestCase):
     def test_no_untrusted_expression_in_run(self):
         for path in self._files():
             text = path.read_text(encoding="utf-8")
-            if path.name != "scorecard.yml":  # the Scorecard workflow only has uses: steps
+            if path.name not in ("scorecard.yml", "agent-claim.yml"):  # these only have uses: steps
                 self.assertTrue(run_blocks(text), f"{path.name}: no run: found, scanner is blind")
             self.assertEqual(unsafe_run_expressions(text), [], path.name)
 
     def test_workflows_default_to_read_only_contents(self):
         for path in _workflow_files():
             text = path.read_text(encoding="utf-8")
-            self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n", path.name)
+            if path.name == "agent-claim.yml":  # issues-only token; its own test below
+                self.assertRegex(text, r"(?m)^permissions:\n  issues: write\n", path.name)
+            else:
+                self.assertRegex(text, r"(?m)^permissions:\n  contents: read\n", path.name)
             if path.name not in ("index.yml", "release.yml"):  # their single write job is checked in its own test
                 self.assertNotRegex(text, r"(?m)^\s+(?:contents|security-events|actions): write", path.name)
             if path.name not in ("release.yml", "scorecard.yml"):
@@ -187,6 +190,15 @@ class ActionFilesTest(unittest.TestCase):
         self.assertNotIn("build_index", commit)  # no scan code runs where the write token exists
         self.assertIn('cron: "0 4 * * 1"', text)
         self.assertIn("workflow_dispatch:", text)
+
+    def test_agent_claim_workflow_only_touches_issues_and_never_runs_comment_text(self):
+        text = (WORKFLOWS / "agent-claim.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"(?m)^\s+\w[\w-]*: write", text), ["  issues: write"])
+        self.assertEqual(run_blocks(text), [])  # no shell: comment text is parsed in the script only
+        self.assertNotIn("github.event.comment.body", text)
+        self.assertRegex(text, r"actions/github-script@[0-9a-f]{40}")
+        self.assertNotIn("pull_request_target", text)
+        self.assertIn('cron: "17 3 * * *"', text)  # the daily stale sweep
 
     def test_scorecard_workflow_is_least_privilege_and_publishes(self):
         text = (WORKFLOWS / "scorecard.yml").read_text(encoding="utf-8")
