@@ -24,6 +24,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `contract.clip_quote` now ends a quote with `…` when the 15-word cap dropped words, as `docs/schema.md` says.
 - Public index, 25 Nov 2026: five repositories were listed as `banned` that do not ban AI contributions.
   microsoft/terminal has a conditional AI policy (now `restricted`), ocornut/imgui asks for no AI-generated prose
   and syncthing/syncthing for no AI-generated issues or comments (both `restricted`), ReactiveX/RxJava requires
