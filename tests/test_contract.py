@@ -78,6 +78,17 @@ class VerdictTests(unittest.TestCase):
     def test_clip_quote(self):
         self.assertEqual(len(c.clip_quote(" ".join(["w"] * 40)).split()), 15)
 
+    def test_clip_quote_marks_a_word_cut_with_an_ellipsis(self):
+        cut = c.clip_quote(" ".join(f"w{i}" for i in range(40)))
+        self.assertEqual(cut, " ".join(f"w{i}" for i in range(15)) + "…")
+        exact = " ".join(["w"] * 15)
+        self.assertEqual(c.clip_quote(exact), exact)  # exactly 15 words: unchanged, no ellipsis
+        self.assertEqual(c.clip_quote(" ".join(["w"] * 16)), exact + "…")
+        both = c.clip_quote(" ".join(["w" * 30] * 40))  # both caps apply: one trailing ellipsis
+        self.assertLessEqual(len(both), c.MAX_QUOTE_CHARS)
+        self.assertTrue(both.endswith("…"))
+        self.assertEqual(both.count("…"), 1)
+
     def test_clip_quote_caps_characters_too(self):
         short = "AI is banned here"
         self.assertEqual(c.clip_quote(short), short)  # no ellipsis when nothing is cut

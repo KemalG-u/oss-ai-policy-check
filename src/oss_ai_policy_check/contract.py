@@ -144,9 +144,13 @@ class Snapshot:
 def clip_quote(line: str) -> str:
     """Literal source excerpt bounded at MAX_QUOTE_WORDS whitespace-separated words and MAX_QUOTE_CHARS
     characters (a longer excerpt is cut and ends with an ellipsis; the result never exceeds the cap)."""
-    text = " ".join(line.strip().split()[:MAX_QUOTE_WORDS])
+    words = line.strip().split()
+    text = " ".join(words[:MAX_QUOTE_WORDS])
+    cut = len(words) > MAX_QUOTE_WORDS
     if len(text) > MAX_QUOTE_CHARS:
         text = text[:MAX_QUOTE_CHARS - 1].rstrip() + "…"
+    elif cut:
+        text += "…"
     return text
 
 
