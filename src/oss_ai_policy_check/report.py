@@ -84,12 +84,17 @@ def _location_path(path: str) -> str:
 
 
 def render_json(report: Report) -> str:
-    """The report as JSON. Quotes are repository text, so they get the same control-character cleaning as the
-    other formats (JSON escaping alone leaves bidirectional overrides in place); the result stays valid JSON."""
+    """The report as JSON. Every string that comes from repository text (quotes, file paths, warnings, ref) gets
+    the same control-character cleaning as the other formats (JSON escaping alone leaves bidirectional overrides
+    in place); the result stays valid JSON and the input report is not modified."""
     data = dict(report)
-    data["evidence"] = [{**item, "quote": _clean(item["quote"])} for item in report["evidence"]]
-    data["unclassified_ai_lines"] = [{**item, "quote": _clean(item["quote"])}
+    data["ref"] = _clean(report["ref"]) if report["ref"] else report["ref"]
+    data["evidence"] = [{**item, "file": _clean(item["file"]), "quote": _clean(item["quote"])}
+                        for item in report["evidence"]]
+    data["unclassified_ai_lines"] = [{**item, "file": _clean(item["file"]), "quote": _clean(item["quote"])}
                                      for item in report["unclassified_ai_lines"]]
+    data["files_checked"] = [{**item, "path": _clean(item["path"])} for item in report["files_checked"]]
+    data["warnings"] = [_clean(w) for w in report["warnings"]]
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
