@@ -6,7 +6,7 @@ import _support
 from oss_ai_policy_check.classify import classify_documents
 from oss_ai_policy_check.contract import FORMATS, Snapshot, build_report
 from oss_ai_policy_check.report import (render, render_json, render_markdown, render_sarif,
-                                        render_text)
+                                        render_text, _CONTROL)
 
 SHA = "b" * 40
 
@@ -135,7 +135,10 @@ class RenderTests(unittest.TestCase):
         hostile = ("\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069",
                    "\u200e", "\u200f", "\u061c", "\u0080", "\u0085", "\u009b", "\u009f")
         bad = "ab" + "".join(c + "x" for c in hostile) + "cd"
-        report = doc_with(evidence=[ev(quote=bad)], unclassified=[{"file": "A.md", "line": 2, "quote": bad}])
+        report = doc_with(evidence=[ev(quote=bad)], unclassified=[{"file": "A.md", "line": 2, "quote": bad}],
+                          warnings=[bad])
+        report["ref"] = bad
+        report["files_checked"] = [{"path": bad, "status": "read"}]
         for name, rendered in (("text", render_text(report)), ("markdown", render_markdown(report)),
                                ("sarif", render_sarif(report)), ("json", render_json(report))):
             for ch in hostile:
@@ -150,6 +153,30 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(data["unclassified_ai_lines"][0]["quote"], "tab here x")
         self.assertEqual(report["evidence"][0]["quote"], 'say "no" \x1b[31m\u202e\\ path')  # input untouched
         self.assertEqual(_support.schema_errors(data), [])
+
+    def test_json_paths_warnings_and_ref_are_cleaned(self):
+        bad = "x\u202e\x1by"
+        report = doc_with(evidence=[ev(file="E" + bad + ".md")],
+                          unclassified=[{"file": "U" + bad + ".md", "line": 2, "quote": "q"}],
+                          warnings=["warn " + bad])
+        report["ref"] = "ref/" + bad
+        report["files_checked"] = [{"path": "F" + bad + ".md", "status": "read"}]
+        before = json.dumps(report, sort_keys=True)
+        rendered = render_json(report)
+        self.assertEqual(json.dumps(report, sort_keys=True), before)  # input untouched
+        self.assertIsNone(_CONTROL.search(rendered.replace("\n", "")))  # indent newlines are fine
+        data = json.loads(rendered)
+        self.assertEqual(data["evidence"][0]["file"], "Ex y.md")
+        self.assertEqual(data["unclassified_ai_lines"][0]["file"], "Ux y.md")
+        self.assertEqual(data["files_checked"][0]["path"], "Fx y.md")
+        self.assertEqual(data["warnings"], ["warn x y"])
+        self.assertEqual(data["ref"], "ref/x y")
+        self.assertEqual(_support.schema_errors(data), [])
+
+    def test_json_plain_values_are_unchanged(self):
+        report = make_report()
+        data = json.loads(render_json(report))
+        self.assertEqual(data, json.loads(json.dumps(report)))
 
     def test_unknown_format(self):
         with self.assertRaises(ValueError):

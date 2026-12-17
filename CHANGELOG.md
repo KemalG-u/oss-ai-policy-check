@@ -24,6 +24,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `--format json` now removes control and bidirectional characters from `files_checked[].path`, `evidence[].file`,
+  `unclassified_ai_lines[].file`, `warnings` and `ref`, as the other formats already did.
 - `contract.clip_quote` now ends a quote with `…` when the 15-word cap dropped words, as `docs/schema.md` says.
 - Public index, 25 Nov 2026: five repositories were listed as `banned` that do not ban AI contributions.
   microsoft/terminal has a conditional AI policy (now `restricted`), ocornut/imgui asks for no AI-generated prose
