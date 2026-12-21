@@ -527,6 +527,28 @@ class StripCodeTests(unittest.TestCase):
         self.assertEqual(strip_code("a\nb"), "a\nb")
 
 
+class LineNumberTests(unittest.TestCase):
+    """Evidence lines count "\\n" only, like git and GitHub's blob view."""
+    BREAKS = {"form feed": "\x0c", "vertical tab": "\x0b", "NEL": "\x85", "U+2028": "\u2028", "U+2029": "\u2029"}
+
+    def test_odd_line_breaks_do_not_shift_evidence_line(self):
+        for name, sep in self.BREAKS.items():
+            text = "# Contributing\nIntro" + sep + "More intro\n\nAI-generated contributions are not accepted.\n"
+            expected = text[:text.index("AI-generated")].count("\n") + 1
+            r = classify_documents({"CONTRIBUTING.md": text})
+            self.assertEqual([e["line"] for e in r["evidence"]], [expected], name)
+
+    def test_crlf_and_trailing_newline_keep_line_count(self):
+        text = "# Contributing\r\nIntro\r\n\r\nAI-generated contributions are not accepted.\r\n"
+        self.assertEqual([e["line"] for e in classify_documents({"CONTRIBUTING.md": text})["evidence"]], [4])
+        plain = classify_documents({"a.md": "x\n\nAI contributions are not allowed."})
+        self.assertEqual([e["line"] for e in plain["evidence"]], [3])
+
+    def test_strip_code_preserves_line_numbers_with_odd_breaks(self):
+        text = "a\x0cb\n```\nx\n```\nc\u2028d"
+        self.assertEqual(strip_code(text), "a\x0cb\n\n\n\nc\u2028d")
+
+
 class StructureTests(unittest.TestCase):
     def test_boundaries_do_not_split_abbreviations(self):
         text = "AI PRs showing signs of unreviewed generation (e.g. APIs that do not exist) may be rejected."

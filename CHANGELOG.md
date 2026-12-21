@@ -24,6 +24,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- Evidence `line` numbers (and `#L<line>` permalinks) no longer drift when a policy file contains a form feed,
+  vertical tab, NEL or U+2028/2029: documents are split on `\n` only, as git and GitHub count lines.
 - `--format json` now removes control and bidirectional characters from `files_checked[].path`, `evidence[].file`,
   `unclassified_ai_lines[].file`, `warnings` and `ref`, as the other formats already did.
 - `contract.clip_quote` now ends a quote with `…` when the 15-word cap dropped words, as `docs/schema.md` says.
