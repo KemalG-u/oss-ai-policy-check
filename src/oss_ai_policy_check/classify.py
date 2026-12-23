@@ -83,6 +83,15 @@ def load_patterns(path: str | Path | None = None) -> dict[str, Any]:
     return _default_patterns
 
 
+def split_lines(text: str) -> list[str]:
+    """Split on "\\n" only, as git and GitHub's blob view count lines, so an evidence line number matches the
+    permalink. A trailing "\\r" of "\\r\\n" is dropped; form feed, NEL, U+2028/2029 etc. stay inside a line."""
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    return [line[:-1] if line.endswith("\r") else line for line in lines]
+
+
 def body_rules(documents: Mapping[str, str], patterns: dict[str, Any] | None = None) -> dict[str, list[dict[str, Any]]]:
     """Full-text scan for rules a class alone cannot express: AI trailer ban, human voice.
 
@@ -92,7 +101,7 @@ def body_rules(documents: Mapping[str, str], patterns: dict[str, Any] | None = N
     found: dict[str, list[dict[str, Any]]] = {"ai_trailer_ban": [], "human_voice": []}
     for path, text in sorted(documents.items()):
         document_ai = bool(ai.search(text))
-        for number, line in enumerate(text.splitlines(), 1):
+        for number, line in enumerate(split_lines(text), 1):
             quote = clip_quote(line)
             if TRAILER_BAN.search(line):
                 found["ai_trailer_ban"].append({"file": path, "line": number, "quote": quote})
@@ -126,7 +135,7 @@ def strip_code(text: str) -> str:
     """Blank out text that only illustrates: fenced code blocks, reStructuredText literal blocks and
     sections headed "Example(s)". Line numbers are preserved (blank lines stay), so evidence still
     points at the real source line. An unclosed fence is left alone."""
-    lines = text.splitlines()
+    lines = split_lines(text)
     out = list(lines)
     i = 0
     while i < len(lines):
@@ -509,7 +518,7 @@ def extract_paragraphs(documents: Mapping[str, str], patterns: dict[str, Any] | 
         wanted.setdefault(file, set()).add(line)
     out: list[PolicyParagraph] = []
     for path, raw in sorted(documents.items()):
-        lines = strip_code(raw).splitlines()
+        lines = split_lines(strip_code(raw))
         covered = 0  # lines up to here (1-based, inclusive) already sit inside a section paragraph
         for start, end, paragraph, _ in _paragraphs(lines):
             paragraph = paragraph.replace("*", " ")
@@ -601,7 +610,7 @@ def classify_documents(documents: Mapping[str, str], patterns: dict[str, Any] | 
     covered: set[tuple[str, int]] = set()
     for path, raw in sorted(documents.items()):
         text = strip_code(raw)
-        lines = text.splitlines()
+        lines = split_lines(text)
         document_ai = bool(ai.search(text))
         prohibitive = _prohibitive_lines(lines)
         for start, end, paragraph, item_starts in _paragraphs(lines):
